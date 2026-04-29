@@ -26,4 +26,22 @@ unused_args = false
 self = false
 
 -- Per-file overrides if needed.
-files['locales/'] = { read_globals = { 'Locales' } }
+files['locales/'] = { globals = { 'Locales' } }
+
+-- fxmanifest.lua uses CFX manifest directives that look like undefined globals.
+files['fxmanifest.lua'] = {
+    globals = {
+        'fx_version', 'game', 'games', 'lua54', 'use_experimental_fxv2_oal',
+        'author', 'description', 'version', 'repository', 'name',
+        'shared_script', 'shared_scripts',
+        'client_script', 'client_scripts',
+        'server_script', 'server_scripts',
+        'ui_page', 'files', 'file',
+        'dependency', 'dependencies', 'provide',
+        'export', 'exports', 'server_export', 'server_exports',
+        'escrow_ignore', 'data_file', 'loadscreen', 'loadscreen_manual_shutdown',
+        'before_level_meta', 'after_level_meta', 'replace_level_meta',
+        'this_is_a_map', 'resource_manifest_version', 'clr_disable_task_scheduler',
+        'convar_category',
+    },
+}
